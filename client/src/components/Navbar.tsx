@@ -59,7 +59,7 @@ export function Navbar() {
             </Link>
           ))}
           <a
-            href="/attached_assets/Deekshitha_K_G_resume_1767710664666.pdf"
+            href="/resume.pdf"
             target="_blank"
             rel="noopener noreferrer"
             className="px-5 py-2.5 rounded-full bg-white text-black font-semibold text-sm hover:bg-gray-200 transition-all"
@@ -101,7 +101,7 @@ export function Navbar() {
                 </Link>
               ))}
               <a
-                href="/attached_assets/Deekshitha_K_G_resume_1767710664666.pdf"
+                href="/resume.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-block text-center px-5 py-3 rounded-xl bg-primary text-white font-semibold"
