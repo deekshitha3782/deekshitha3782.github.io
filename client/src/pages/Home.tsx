@@ -298,7 +298,7 @@ export default function Home() {
       {/* Projects Section */}
       <section id="projects" className="py-24">
         <div className="container max-w-6xl mx-auto px-4">
-          <SectionHeading title="Intelligent Projects" subtitle="Building the hardware and software for tomorrow" />
+          <SectionHeading title="Projects" />
           
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {PROJECTS.map((project, index) => (
@@ -359,7 +359,7 @@ export default function Home() {
         <div className="container max-w-6xl mx-auto px-4">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
             <div>
-              <SectionHeading title="Get in Touch" subtitle="Collaborate on AI, Robotics or Research" />
+              <SectionHeading title="Contact" />
               <p className="text-muted-foreground mb-8 text-lg">
                 I'm always looking for ambitious projects in AI and Robotics. Let's build something intelligent.
               </p>
