@@ -285,6 +285,48 @@ export default function Home() {
         </div>
       </section>
 
+      {/* Publications Section */}
+      <section id="publications" className="py-24">
+        <div className="container max-w-5xl mx-auto px-4">
+          <SectionHeading title="Research & Publications" subtitle="Academic contributions to robotics and signal processing" center />
+          
+          <div className="grid grid-cols-1 gap-6">
+            {PUBLICATIONS.map((pub, index) => (
+              <motion.div
+                key={index}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.5, delay: index * 0.1 }}
+                className="p-8 bg-white/5 border border-white/10 rounded-3xl hover:border-primary/50 transition-all group"
+              >
+                <div className="flex flex-col md:flex-row md:items-start justify-between gap-4">
+                  <div className="flex-1">
+                    <h3 className="text-xl font-bold text-white mb-2 group-hover:text-primary transition-colors">
+                      {pub.title}
+                    </h3>
+                    <p className="text-primary/80 font-medium mb-3 text-sm">
+                      {pub.journal}
+                    </p>
+                    <p className="text-muted-foreground leading-relaxed">
+                      {pub.description}
+                    </p>
+                  </div>
+                  <a 
+                    href={pub.link} 
+                    target="_blank" 
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 px-6 py-3 bg-white/5 hover:bg-white/10 rounded-xl font-medium text-white transition-all whitespace-nowrap"
+                  >
+                    Read Paper <ArrowRight className="w-4 h-4" />
+                  </a>
+                </div>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* Contact Section */}
       <section id="contact" className="py-24 bg-secondary/20">
         <div className="container max-w-6xl mx-auto px-4">
