@@ -2,7 +2,8 @@ import { Navbar } from "@/components/Navbar";
 import { SectionHeading } from "@/components/SectionHeading";
 import { ProjectCard } from "@/components/ProjectCard";
 import { ContactForm } from "@/components/ContactForm";
-import { motion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
+import { useState, useEffect } from "react";
 import { 
   Github, 
   Linkedin, 
@@ -17,7 +18,9 @@ import {
   Server,
   Terminal,
   Database,
-  ArrowRight
+  ArrowRight,
+  Trophy,
+  Heart
 } from "lucide-react";
 import { Link as ScrollLink } from "react-scroll";
 
@@ -57,6 +60,48 @@ const EXPERIENCE = [
     period: "May 2022 - Aug 2022",
     description: "Developed an intelligent UI/UX Design Comparison Tool using image processing to automate visual consistency checks across web platforms."
   }
+];
+
+const ACHIEVEMENTS = [
+  {
+    title: "Winners of Terrathon",
+    org: "Alcoding Club of PESU",
+    date: "March 2022",
+    description: "Won among 100 participating teams. Developed a stand-alone water quality check which determines the potability of water samples in real time using pH, Turbidity, and TDS sensors."
+  },
+  {
+    title: "2nd Runner Up of Hackezee",
+    org: "ECE Department of PESU",
+    date: "October 2022",
+    description: "Developed an ML model for waste segregation (Wet, Dry, E-waste, Medical) and a robotic arm with pick-and-place mechanism using servo motors."
+  },
+  {
+    title: "Winners of Robofest 2.0",
+    org: "IEEE RAS Club of PESU",
+    date: "November 2022",
+    description: "Created an online simulation of a robotic arm for object pick-and-drop at defined coordinates using ROS and Gazebo."
+  },
+  {
+    title: "Top 6 in Robofest",
+    org: "IEEE RAS Club of PESU",
+    date: "November 2021",
+    description: "Designed a Line following robot with aruco marker scanning using ROS during a 24hr hackathon."
+  },
+  {
+    title: "Sports & Arts",
+    org: "PESU & School",
+    date: "Ongoing",
+    description: "Winners of Inter Department Badminton (B.Tech, 11th & 12th). Represented School for Throwball, Hockey and won tournaments. Part of The Frank Anthony Public School Band."
+  }
+];
+
+const HOBBY_IMAGES = [
+  { src: "/hobbies/trekking.png", alt: "Trekking" },
+  { src: "/hobbies/meditation.png", alt: "Meditation" },
+  { src: "/hobbies/cooking.png", alt: "Cooking" },
+  { src: "/hobbies/band.png", alt: "School Band" },
+  { src: "/hobbies/singing1.png", alt: "Singing Performance" },
+  { src: "/hobbies/singing2.png", alt: "Solo Singing" },
 ];
 
 const PROJECTS = [
@@ -124,6 +169,15 @@ const PUBLICATIONS = [
 ];
 
 export default function Home() {
+  const [currentHobby, setCurrentHobby] = useState(0);
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setCurrentHobby((prev) => (prev + 1) % HOBBY_IMAGES.length);
+    }, 5000);
+    return () => clearInterval(timer);
+  }, []);
+
   return (
     <div className="min-h-screen bg-background text-foreground overflow-x-hidden">
       <Navbar />
@@ -203,36 +257,109 @@ export default function Home() {
       </section>
 
       {/* About Section */}
-      <section id="about" className="py-24 bg-secondary/20">
-        <div className="container max-w-4xl mx-auto px-4">
+      <section id="about" className="py-24 bg-secondary/20 overflow-hidden">
+        <div className="container max-w-6xl mx-auto px-4">
           <SectionHeading title="About Me" subtitle="Bridging Artificial Intelligence with Physical Robotics" center />
           
-          <div className="glass-card p-8 md:p-12 rounded-3xl">
-            <p className="text-lg text-muted-foreground leading-relaxed mb-6">
-              I am an AI & Robotics Engineer with a focus on building systems that perceive and interact intelligently with their environment. 
-              My expertise spans the full stack of intelligent machines—from low-level firmware and RTOS to high-level computer vision and neural networks.
-            </p>
-            <p className="text-lg text-muted-foreground leading-relaxed mb-8">
-              I specialize in autonomous navigation, real-time signal processing, and deploying AI models on edge devices. 
-              Whether it's satellite telemetry or autonomous robotic arms, I'm driven by solving complex technical challenges with elegant, AI-driven solutions.
-            </p>
-            
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-6 pt-6 border-t border-white/10">
-              <div className="text-center">
-                <h4 className="text-3xl font-bold text-white mb-1">2+</h4>
-                <p className="text-sm text-muted-foreground">Years in AI/Robotics</p>
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+            <motion.div 
+              initial={{ opacity: 0, x: -30 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              className="space-y-6"
+            >
+              <div className="glass-card p-8 rounded-3xl relative overflow-hidden group">
+                <div className="absolute top-0 right-0 w-24 h-24 bg-primary/10 rounded-bl-full -z-10 group-hover:scale-110 transition-transform" />
+                <p className="text-lg text-muted-foreground leading-relaxed mb-4">
+                  I am an <span className="text-primary font-semibold">AI & Robotics Engineer</span> with a deep fascination for building systems that perceive and interact intelligently with the physical world.
+                </p>
+                <p className="text-lg text-muted-foreground leading-relaxed">
+                  My expertise spans the multidisciplinary landscape of intelligent machines—from low-level firmware and RTOS to high-level computer vision and neural network architectures. I thrive on bridging the gap between hardware constraints and computational intelligence.
+                </p>
               </div>
-              <div className="text-center">
-                <h4 className="text-3xl font-bold text-white mb-1">12+</h4>
-                <p className="text-sm text-muted-foreground">Intelligent Systems</p>
+
+              <div className="grid grid-cols-2 gap-4">
+                <div className="glass-card p-6 rounded-2xl text-center">
+                  <h4 className="text-3xl font-bold text-white mb-1">2+</h4>
+                  <p className="text-sm text-muted-foreground">Years in AI/Robotics</p>
+                </div>
+                <div className="glass-card p-6 rounded-2xl text-center">
+                  <h4 className="text-3xl font-bold text-white mb-1">12+</h4>
+                  <p className="text-sm text-muted-foreground">Intelligent Systems</p>
+                </div>
+                <div className="glass-card p-6 rounded-2xl text-center">
+                  <h4 className="text-3xl font-bold text-white mb-1">3</h4>
+                  <p className="text-sm text-muted-foreground">IEEE Publications</p>
+                </div>
+                <div className="glass-card p-6 rounded-2xl text-center">
+                  <h4 className="text-3xl font-bold text-white mb-1">100%</h4>
+                  <p className="text-sm text-muted-foreground">Innovation Driven</p>
+                </div>
               </div>
-              <div className="text-center">
-                <h4 className="text-3xl font-bold text-white mb-1">3</h4>
-                <p className="text-sm text-muted-foreground">IEEE Publications</p>
+            </motion.div>
+
+            <motion.div
+              initial={{ opacity: 0, x: 30 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              className="space-y-8"
+            >
+              <div className="glass-card p-8 rounded-3xl">
+                <div className="flex items-center gap-3 mb-6">
+                  <Trophy className="w-6 h-6 text-yellow-400" />
+                  <h3 className="text-2xl font-bold text-white">Achievements</h3>
+                </div>
+                <div className="space-y-6 max-h-[400px] overflow-y-auto pr-4 scrollbar-thin scrollbar-thumb-white/10">
+                  {ACHIEVEMENTS.map((ach, i) => (
+                    <div key={i} className="border-l-2 border-primary/30 pl-4 py-1">
+                      <h4 className="font-bold text-white">{ach.title}</h4>
+                      <p className="text-xs text-primary/80 mb-1">{ach.org} • {ach.date}</p>
+                      <p className="text-sm text-muted-foreground">{ach.description}</p>
+                    </div>
+                  ))}
+                </div>
               </div>
-              <div className="text-center">
-                <h4 className="text-3xl font-bold text-white mb-1">100%</h4>
-                <p className="text-sm text-muted-foreground">Innovation Driven</p>
+            </motion.div>
+          </div>
+        </div>
+      </section>
+
+      {/* Hobbies Section */}
+      <section id="hobbies" className="py-24 bg-secondary/10">
+        <div className="container max-w-6xl mx-auto px-4">
+          <SectionHeading title="Beyond the Code" subtitle="Recharging through creativity and exploration" center />
+          
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+            <div className="space-y-8">
+              <div className="flex flex-wrap gap-4">
+                {["Trekking", "Amateur Singing", "Cooking", "Travelling", "Meditation"].map((hobby) => (
+                  <span key={hobby} className="px-6 py-3 rounded-full bg-white/5 border border-white/10 font-medium text-white/90">
+                    {hobby}
+                  </span>
+                ))}
+              </div>
+              <p className="text-xl text-muted-foreground italic leading-relaxed">
+                "Maintaining a balance between technical rigour and personal creativity is where I find my greatest inspiration."
+              </p>
+            </div>
+
+            <div className="relative aspect-video rounded-3xl overflow-hidden border border-white/10 shadow-2xl">
+              <AnimatePresence mode="wait">
+                <motion.img
+                  key={currentHobby}
+                  src={HOBBY_IMAGES[currentHobby].src}
+                  alt={HOBBY_IMAGES[currentHobby].alt}
+                  initial={{ opacity: 0, scale: 1.1 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0, scale: 0.95 }}
+                  transition={{ duration: 1 }}
+                  className="w-full h-full object-cover"
+                />
+              </AnimatePresence>
+              <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
+              <div className="absolute bottom-6 left-6 text-white">
+                <p className="text-sm font-medium tracking-widest uppercase opacity-80 mb-1">Current Focus</p>
+                <h4 className="text-2xl font-bold">{HOBBY_IMAGES[currentHobby].alt}</h4>
               </div>
             </div>
           </div>
