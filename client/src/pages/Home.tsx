@@ -484,47 +484,43 @@ export default function Home() {
       {/* Contact Section */}
       <section id="contact" className="py-24">
         <div className="container max-w-6xl mx-auto px-4">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
-            <div>
-              <SectionHeading title="Contact" />
-              <p className="text-muted-foreground mb-8 text-lg">
-                I'm always looking for ambitious projects in AI and Robotics. Let's build something intelligent.
-              </p>
+          <div className="max-w-2xl">
+            <SectionHeading title="Contact" />
+            <p className="text-muted-foreground mb-8 text-lg">
+              I'm always looking for ambitious projects in AI and Robotics. Let's build something intelligent.
+            </p>
+            
+            <div className="space-y-6">
+              <a href="mailto:deekkshitha02@gmail.com" className="flex items-center gap-4 text-white hover:text-primary transition-colors p-4 rounded-xl bg-white/5 hover:bg-white/10">
+                <div className="p-3 rounded-full bg-primary/20 text-primary">
+                  <Mail className="w-6 h-6" />
+                </div>
+                <div>
+                  <p className="text-sm text-muted-foreground">Email Me</p>
+                  <p className="font-medium">deekkshitha02@gmail.com</p>
+                </div>
+              </a>
               
-              <div className="space-y-6">
-                <a href="mailto:deekkshitha02@gmail.com" className="flex items-center gap-4 text-white hover:text-primary transition-colors p-4 rounded-xl bg-white/5 hover:bg-white/10">
-                  <div className="p-3 rounded-full bg-primary/20 text-primary">
-                    <Mail className="w-6 h-6" />
-                  </div>
-                  <div>
-                    <p className="text-sm text-muted-foreground">Email Me</p>
-                    <p className="font-medium">deekkshitha02@gmail.com</p>
-                  </div>
-                </a>
-                
-                <a href="https://www.linkedin.com/in/deekshitha-kg-87b5421a7/" target="_blank" rel="noreferrer" className="flex items-center gap-4 text-white hover:text-primary transition-colors p-4 rounded-xl bg-white/5 hover:bg-white/10">
-                  <div className="p-3 rounded-full bg-primary/20 text-primary">
-                    <Linkedin className="w-6 h-6" />
-                  </div>
-                  <div>
-                    <p className="text-sm text-muted-foreground">LinkedIn</p>
-                    <p className="font-medium">Deekshitha K G</p>
-                  </div>
-                </a>
+              <a href="https://www.linkedin.com/in/deekshitha-kg-87b5421a7/" target="_blank" rel="noreferrer" className="flex items-center gap-4 text-white hover:text-primary transition-colors p-4 rounded-xl bg-white/5 hover:bg-white/10">
+                <div className="p-3 rounded-full bg-primary/20 text-primary">
+                  <Linkedin className="w-6 h-6" />
+                </div>
+                <div>
+                  <p className="text-sm text-muted-foreground">LinkedIn</p>
+                  <p className="font-medium">Deekshitha K G</p>
+                </div>
+              </a>
 
-                <div className="flex items-center gap-4 text-white p-4 rounded-xl bg-white/5">
-                  <div className="p-3 rounded-full bg-primary/20 text-primary">
-                    <MapPin className="w-6 h-6" />
-                  </div>
-                  <div>
-                    <p className="text-sm text-muted-foreground">Location</p>
-                    <p className="font-medium">Bangalore, India</p>
-                  </div>
+              <div className="flex items-center gap-4 text-white p-4 rounded-xl bg-white/5">
+                <div className="p-3 rounded-full bg-primary/20 text-primary">
+                  <MapPin className="w-6 h-6" />
+                </div>
+                <div>
+                  <p className="text-sm text-muted-foreground">Location</p>
+                  <p className="font-medium">Bangalore, India</p>
                 </div>
               </div>
             </div>
-
-            <ContactForm />
           </div>
         </div>
       </section>
