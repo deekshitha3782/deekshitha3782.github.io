@@ -10,55 +10,60 @@ import {
   Mail, 
   MapPin, 
   Cpu, 
-  Code, 
   Brain, 
-  Wifi, 
-  Radio, 
   Eye, 
   Server,
   Terminal,
   Database,
   ArrowRight,
   Trophy,
+  Mic,
+  MessageSquare,
   Heart
 } from "lucide-react";
 import { Link as ScrollLink } from "react-scroll";
 
 const SKILLS = [
-  { name: "AI & Machine Learning", icon: <Brain className="w-5 h-5 text-pink-400" /> },
-  { name: "Computer Vision", icon: <Eye className="w-5 h-5 text-purple-400" /> },
-  { name: "Robotics & ROS", icon: <Cpu className="w-5 h-5 text-blue-400" /> },
-  { name: "Embedded Systems", icon: <Code className="w-5 h-5 text-cyan-400" /> },
-  { name: "Signal Processing", icon: <Radio className="w-5 h-5 text-yellow-400" /> },
-  { name: "Python & C++", icon: <Terminal className="w-5 h-5 text-orange-400" /> },
-  { name: "IoT Systems", icon: <Wifi className="w-5 h-5 text-green-400" /> },
-  { name: "Backend Architecture", icon: <Server className="w-5 h-5 text-red-400" /> },
+  { name: "Voice Agents", detail: "Azure OpenAI Realtime, Pipecat, VAD, STT–LLM–TTS", icon: <Mic className="w-5 h-5 text-pink-400" /> },
+  { name: "LLMs & RAG", detail: "Retrieval, context management, prompt engineering", icon: <MessageSquare className="w-5 h-5 text-purple-400" /> },
+  { name: "Machine Learning", detail: "PyTorch, TensorFlow, multimodal AI", icon: <Brain className="w-5 h-5 text-blue-400" /> },
+  { name: "Computer Vision", detail: "OpenCV, real-time inference", icon: <Eye className="w-5 h-5 text-cyan-400" /> },
+  { name: "Data & Vector Search", detail: "Cosmos DB, Azure Blob Storage, vector databases, semantic search", icon: <Database className="w-5 h-5 text-yellow-400" /> },
+  { name: "Backend & Integration", detail: "REST APIs, Bot Framework Direct Line, ThreadPoolExecutor", icon: <Server className="w-5 h-5 text-red-400" /> },
+  { name: "Edge & Embedded AI", detail: "RTOS, Raspberry Pi, Microsoft Azure", icon: <Cpu className="w-5 h-5 text-green-400" /> },
+  { name: "Languages", detail: "Python, C++, C, JavaScript, React Native, HTML", icon: <Terminal className="w-5 h-5 text-orange-400" /> },
 ];
 
 const EXPERIENCE = [
   {
+    company: "Vertex Computer Systems",
+    role: "Software Engineer",
+    period: "March 2026 - Present",
+    description: "Independently implemented major components of Gilbarco's AI call-center voice agent using Python, Azure OpenAI Realtime, Pipecat, VAD and open-source models, working with the team on integration. Built RAG workflows over operational SOPs and support documents with Cosmos DB and Azure Blob Storage. Call testing showed about 90% accuracy with a cascaded STT–LLM–TTS architecture and 75% with the real-time model. Also developed Python backend workflows for an AI resume screener, integrating Microsoft Bot Framework Direct Line and external APIs with concurrent execution."
+  },
+  {
     company: "Inferigence Quotient",
     role: "Robotics Engineer",
-    period: "July 2024 - Dec 2025",
-    description: "Architected AI-driven GPWS for aircraft simulation, configured custom RTOS for high-performance embedded systems, and implemented advanced EKF algorithms for intelligent sensor fusion. Developed a high-performance cross-platform mobile app using React Native and C++ bindings."
+    period: "Feb 2024 - Dec 2025",
+    description: "Designed a Ground Proximity Warning System (GPWS) using multi-sensor fusion and Extended Kalman Filters, giving real-time terrain awareness and safety alerts for DRDO and HAL aircraft. Developed real-time embedded and robotic systems in C++ and RTOS, and optimized AI algorithms for Raspberry Pi. Built real-time number plate recognition, a lightweight C++ TIFF image-processing library, and an offline React Native GPWS app."
   },
   {
-    company: "Inferigence Quotient",
-    role: "Robotics Engineer Intern",
-    period: "Feb 2024 - June 2024",
-    description: "Engineered autonomous Aruco bots for precision navigation and implemented an AI-powered Automatic License Plate Recognition (ALPR) system using deep learning and computer vision."
-  },
-  {
-    company: "ProsePinnacle",
+    company: "Prose Pinnacle",
     role: "Chief Technology Officer",
-    period: "Nov 2023 - Present",
-    description: "Leading technical innovation for an AI-enhanced storytelling platform. Responsible for architectural decisions, technical roadmap, and scaling core technology infrastructure."
+    period: "Nov 2022 - Dec 2024",
+    description: "Led technical innovation for an AI-enhanced storytelling platform. Responsible for architectural decisions, technical roadmap, and scaling core technology infrastructure."
   },
   {
     company: "Moonraft Innovation Labs",
     role: "Intern",
     period: "May 2022 - Aug 2022",
     description: "Developed an intelligent UI/UX Design Comparison Tool using image processing to automate visual consistency checks across web platforms."
+  },
+  {
+    company: "PES University, Bengaluru",
+    role: "B.Tech, Electronics and Communication Engineering",
+    period: "2020 - 2024",
+    description: "Graduated with a foundation in signal processing and estimation theory, alongside three IEEE publications."
   }
 ];
 
@@ -106,9 +111,24 @@ const HOBBY_IMAGES = [
 
 const PROJECTS = [
   {
+    title: "AI Call-Center Voice Agent",
+    description: "Voice agent for Gilbarco's support calls, grounded in operational SOPs through RAG. Compared a real-time model with a cascaded STT–LLM–TTS pipeline, which reached about 90% accuracy in call testing.",
+    tags: ["Voice AI", "RAG", "Azure OpenAI Realtime", "Pipecat", "Python"]
+  },
+  {
+    title: "AI Resume Screener",
+    description: "Backend workflows that process candidate profiles and evaluate resumes against job descriptions, with external API integrations and concurrent execution.",
+    tags: ["AI", "Python", "Bot Framework", "REST APIs"]
+  },
+  {
     title: "AI-Powered GPWS for Aircraft",
-    description: "An intelligent Ground Proximity Warning System for aircraft and helicopters. Implemented a custom RTOS and optimized neural pipelines for real-time terrain evaluation on embedded hardware.",
+    description: "An intelligent Ground Proximity Warning System for aircraft and helicopters. Fuses multiple sensors with Extended Kalman Filters for real-time terrain alerts, with an offline mobile app that needs no network.",
     tags: ["AI", "RTOS", "C++", "Robotics", "React Native"]
+  },
+  {
+    title: "Real-Time Number Plate Recognition",
+    description: "Computer vision pipeline that reads vehicle number plates in real time, backed by a lightweight C++ TIFF image-processing library for embedded vision.",
+    tags: ["Computer Vision", "Deep Learning", "C++", "Edge AI"]
   },
   {
     title: "Autonomous Pick & Place Arm",
@@ -194,19 +214,19 @@ export default function Home() {
             transition={{ duration: 0.8 }}
           >
             <div className="inline-block px-3 py-1 mb-6 rounded-full bg-white/5 border border-white/10 text-sm font-medium text-primary">
-              AI & Robotics Engineer
+              Forward Deployed AI Engineer
             </div>
             <h1 className="text-5xl md:text-7xl font-display font-bold mb-6 leading-tight">
-              Pioneering <br />
+              Deploying <br />
               <span className="text-gradient-primary">Intelligent Systems</span>
             </h1>
             <p className="text-lg md:text-xl text-muted-foreground mb-8 max-w-lg leading-relaxed">
-              Hello, I'm Deekshitha K G. I engineer autonomous systems at the intersection of AI, Robotics, and Embedded Intelligence.
+              Hello, I'm Deekshitha K G. I build voice agents, RAG systems and edge AI for real-world problems, from rapid prototype to integration and testing.
             </p>
             <div className="flex gap-4">
               <ScrollLink to="projects" smooth={true} duration={500} offset={-100}>
                 <button className="px-8 py-4 bg-primary hover:bg-primary/90 rounded-xl font-semibold text-white transition-all hover:scale-105 flex items-center gap-2">
-                  Explore Research <ArrowRight className="w-4 h-4" />
+                  See My Work <ArrowRight className="w-4 h-4" />
                 </button>
               </ScrollLink>
               <ScrollLink to="contact" smooth={true} duration={500} offset={-100}>
@@ -228,26 +248,26 @@ export default function Home() {
               <div className="relative z-10 grid grid-cols-2 gap-4">
                 <div className="space-y-4 pt-12">
                   <div className="glass-card p-6 rounded-2xl animate-[float_6s_ease-in-out_infinite]">
-                    <Brain className="w-10 h-10 text-pink-400 mb-2" />
-                    <h3 className="font-bold text-white">Neural Nets</h3>
-                    <p className="text-xs text-muted-foreground">Deep Learning & AI</p>
+                    <Mic className="w-10 h-10 text-pink-400 mb-2" />
+                    <h3 className="font-bold text-white">Voice Agents</h3>
+                    <p className="text-xs text-muted-foreground">Speech, LLMs & Realtime</p>
                   </div>
                   <div className="glass-card p-6 rounded-2xl animate-[float_7s_ease-in-out_infinite_1s]">
                     <Eye className="w-10 h-10 text-blue-400 mb-2" />
                     <h3 className="font-bold text-white">Vision AI</h3>
-                    <p className="text-xs text-muted-foreground">Autonomous Navigation</p>
+                    <p className="text-xs text-muted-foreground">Real-Time Recognition</p>
                   </div>
                 </div>
                 <div className="space-y-4">
                   <div className="glass-card p-6 rounded-2xl animate-[float_5s_ease-in-out_infinite_0.5s]">
-                    <Cpu className="w-10 h-10 text-primary mb-2" />
-                    <h3 className="font-bold text-white">Robotics</h3>
-                    <p className="text-xs text-muted-foreground">Hardware Intelligence</p>
+                    <MessageSquare className="w-10 h-10 text-primary mb-2" />
+                    <h3 className="font-bold text-white">LLMs & RAG</h3>
+                    <p className="text-xs text-muted-foreground">Grounded in Real Documents</p>
                   </div>
                   <div className="glass-card p-6 rounded-2xl animate-[float_8s_ease-in-out_infinite_1.5s]">
-                    <Wifi className="w-10 h-10 text-green-400 mb-2" />
+                    <Cpu className="w-10 h-10 text-green-400 mb-2" />
                     <h3 className="font-bold text-white">Edge AI</h3>
-                    <p className="text-xs text-muted-foreground">Embedded Systems</p>
+                    <p className="text-xs text-muted-foreground">On-Device Intelligence</p>
                   </div>
                 </div>
               </div>
@@ -259,7 +279,7 @@ export default function Home() {
       {/* About Section */}
       <section id="about" className="py-24 bg-secondary/20 overflow-hidden">
         <div className="container max-w-6xl mx-auto px-4">
-          <SectionHeading title="About Me" subtitle="Bridging Artificial Intelligence with Physical Robotics" center />
+          <SectionHeading title="About Me" subtitle="Taking AI from prototype to the place it is needed" center />
           
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             <motion.div 
@@ -271,10 +291,10 @@ export default function Home() {
               <div className="glass-card p-8 rounded-3xl relative overflow-hidden group">
                 <div className="absolute top-0 right-0 w-24 h-24 bg-primary/10 rounded-bl-full -z-10 group-hover:scale-110 transition-transform" />
                 <p className="text-lg text-muted-foreground leading-relaxed mb-4">
-                  I am an <span className="text-primary font-semibold">AI & Robotics Engineer</span> with a deep fascination for building systems that perceive and interact intelligently with the physical world.
+                  I am an <span className="text-primary font-semibold">Forward Deployed AI Engineer</span> who works close to the problem: understanding how people operate, prototyping quickly, and integrating AI into the systems they already use.
                 </p>
                 <p className="text-lg text-muted-foreground leading-relaxed">
-                  My expertise spans the multidisciplinary landscape of intelligent machines—from low-level firmware and RTOS to high-level computer vision and neural network architectures. I thrive on bridging the gap between hardware constraints and computational intelligence.
+                  My work spans voice agents, RAG and LLM workflows, computer vision and multimodal AI, with roots in robotics, signal processing and embedded systems. I adapt quickly to new domains, from customer support and recruitment to aviation and satellites.
                 </p>
               </div>
 
@@ -369,7 +389,7 @@ export default function Home() {
       {/* Skills Section */}
       <section id="skills" className="py-24 relative overflow-hidden">
         <div className="container max-w-6xl mx-auto px-4">
-          <SectionHeading title="Technical Expertise" subtitle="Multidisciplinary skills for modern engineering" center />
+          <SectionHeading title="Technical Expertise" subtitle="From LLMs and voice to vision and the edge" center />
           
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6">
             {SKILLS.map((skill, index) => (
@@ -385,6 +405,7 @@ export default function Home() {
                   {skill.icon}
                 </div>
                 <span className="font-medium text-center">{skill.name}</span>
+                <span className="text-xs text-muted-foreground text-center leading-relaxed">{skill.detail}</span>
               </motion.div>
             ))}
           </div>
@@ -487,7 +508,7 @@ export default function Home() {
           <SectionHeading title="Contact" center />
           <div className="max-w-3xl mx-auto">
             <p className="text-muted-foreground mb-12 text-lg text-center leading-relaxed">
-              I'm always looking for ambitious projects in AI and Robotics. Let's build something intelligent together.
+              I'm always looking for ambitious problems to solve with AI. Let's build something intelligent together.
             </p>
             
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
